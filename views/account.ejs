@@ -1,0 +1,35 @@
+<%- include('partials/top') %>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Mi cuenta</span><h2>Historial de pedidos</h2></div></div>
+
+    <% if (orders.length === 0) { %>
+      <div class="empty-state">
+        <h3>Aún no tienes pedidos</h3>
+        <p>Cuando compres algo, aparecerá aquí.</p>
+        <a href="/productos" class="btn btn-primary">Ir a productos</a>
+      </div>
+    <% } else { %>
+      <% orders.forEach(order => { %>
+        <div class="panel" style="background:var(--white); border:1px solid var(--border); border-radius:3px; padding:22px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <div>
+              <strong class="mono"><%= order.id %></strong>
+              <span style="color:var(--muted); font-size:.85rem;"> · <%= new Date(order.createdAt).toLocaleDateString('es-MX') %></span>
+            </div>
+            <span class="badge badge-<%= order.status.toLowerCase() %>"><%= order.status %></span>
+          </div>
+          <% order.items.forEach(item => { %>
+            <div style="display:flex; justify-content:space-between; font-size:.9rem; color:var(--muted); padding:4px 0;">
+              <span><%= item.qty %>× <%= item.name %></span><span class="mono">$<%= item.subtotal.toLocaleString('es-MX') %></span>
+            </div>
+          <% }) %>
+          <div style="text-align:right; font-family:var(--font-mono); font-weight:600; margin-top:8px;">Total: $<%= order.total.toLocaleString('es-MX') %></div>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/bottom') %>

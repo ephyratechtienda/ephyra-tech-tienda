@@ -1,0 +1,30 @@
+<%- include('partials/top') %>
+
+<section class="section">
+  <div class="container">
+    <div class="form-card">
+      <h2 style="text-align:center;">Crear cuenta</h2>
+      <p style="text-align:center; color:var(--muted); margin-bottom:24px;">Guarda tus datos para comprar más rápido.</p>
+      <form method="POST" action="/registro">
+        <div class="form-group">
+          <label for="name">Nombre completo</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" minlength="4" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
+      </form>
+      <p style="text-align:center; margin-top:18px; font-size:.9rem; color:var(--muted);">
+        ¿Ya tienes cuenta? <a href="/login" style="color:var(--accent); font-weight:600;">Inicia sesión</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/bottom') %>

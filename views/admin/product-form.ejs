@@ -1,0 +1,45 @@
+<%- include('partials/top') %>
+
+<div class="panel" style="max-width:640px;">
+  <h3 style="margin-bottom:18px;"><%= product ? 'Editar producto' : 'Nuevo producto' %></h3>
+  <form method="POST" action="<%= product ? '/admin/productos/' + product.id + '/editar' : '/admin/productos/nuevo' %>">
+    <div class="form-group">
+      <label for="name">Nombre del producto</label>
+      <input type="text" id="name" name="name" value="<%= product ? product.name : '' %>" required>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="category">Categoría</label>
+        <select id="category" name="category" required>
+          <% categories.forEach(cat => { %>
+            <option value="<%= cat %>" <%= product && product.category === cat ? 'selected' : '' %>><%= cat %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="price">Precio (MXN)</label>
+        <input type="number" step="0.01" min="0" id="price" name="price" value="<%= product ? product.price : '' %>" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="stock">Stock disponible</label>
+      <input type="number" min="0" id="stock" name="stock" value="<%= product ? product.stock : 0 %>">
+    </div>
+    <div class="form-group">
+      <label for="image">URL de imagen</label>
+      <input type="text" id="image" name="image" value="<%= product ? product.image : '' %>" placeholder="https://...">
+    </div>
+    <div class="form-group">
+      <label for="description">Descripción</label>
+      <textarea id="description" name="description" rows="4"><%= product ? product.description : '' %></textarea>
+    </div>
+    <div class="form-group checkbox-row">
+      <input type="checkbox" id="featured" name="featured" <%= product && product.featured ? 'checked' : '' %>>
+      <label for="featured" style="margin:0;">Mostrar como producto destacado</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar producto</button>
+    <a href="/admin/productos" class="btn btn-outline">Cancelar</a>
+  </form>
+</div>
+
+<%- include('partials/bottom') %>

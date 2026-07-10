@@ -1,0 +1,118 @@
+{
+  "categories": [
+    "Electrónica",
+    "Hogar",
+    "Moda",
+    "Belleza",
+    "Deportes"
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "name": "Audífonos Inalámbricos Aura",
+      "slug": "audifonos-inalambricos-aura",
+      "category": "Electrónica",
+      "price": 899,
+      "stock": 24,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
+      "description": "Audífonos bluetooth con cancelación de ruido activa, 30 horas de batería y estuche de carga rápida.",
+      "featured": true,
+      "createdAt": "2026-01-10T10:00:00.000Z"
+    },
+    {
+      "id": "p2",
+      "name": "Lámpara de Escritorio Nórdica",
+      "slug": "lampara-escritorio-nordica",
+      "category": "Hogar",
+      "price": 459,
+      "stock": 15,
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600",
+      "description": "Lámpara LED regulable con brazo articulado, ideal para escritorio y lectura nocturna.",
+      "featured": true,
+      "createdAt": "2026-01-11T10:00:00.000Z"
+    },
+    {
+      "id": "p3",
+      "name": "Chamarra Impermeable Trail",
+      "slug": "chamarra-impermeable-trail",
+      "category": "Moda",
+      "price": 1299,
+      "stock": 10,
+      "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600",
+      "description": "Chamarra ligera e impermeable, perfecta para senderismo y días de lluvia.",
+      "featured": true,
+      "createdAt": "2026-01-12T10:00:00.000Z"
+    },
+    {
+      "id": "p4",
+      "name": "Set de Cuidado Facial Botánico",
+      "slug": "set-cuidado-facial-botanico",
+      "category": "Belleza",
+      "price": 649,
+      "stock": 30,
+      "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600",
+      "description": "Kit de limpieza, tónico e hidratante con extractos botánicos naturales.",
+      "featured": false,
+      "createdAt": "2026-01-13T10:00:00.000Z"
+    },
+    {
+      "id": "p5",
+      "name": "Balón de Fútbol Pro Match",
+      "slug": "balon-futbol-pro-match",
+      "category": "Deportes",
+      "price": 599,
+      "stock": 18,
+      "image": "https://images.unsplash.com/photo-1614632537197-38a17061c2bd?w=600",
+      "description": "Balón de competencia con costura termosellada y máxima durabilidad.",
+      "featured": true,
+      "createdAt": "2026-01-14T10:00:00.000Z"
+    },
+    {
+      "id": "p6",
+      "name": "Smartwatch Pulse X",
+      "slug": "smartwatch-pulse-x",
+      "category": "Electrónica",
+      "price": 1499,
+      "stock": 12,
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
+      "description": "Reloj inteligente con monitoreo de ritmo cardiaco, GPS y resistencia al agua.",
+      "featured": false,
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "p7",
+      "name": "Juego de Sábanas Algodón Egipcio",
+      "slug": "juego-sabanas-algodon-egipcio",
+      "category": "Hogar",
+      "price": 749,
+      "stock": 20,
+      "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600",
+      "description": "Set de sábanas 100% algodón egipcio de 400 hilos, suavidad premium.",
+      "featured": false,
+      "createdAt": "2026-01-16T10:00:00.000Z"
+    },
+    {
+      "id": "p8",
+      "name": "Tenis Urban Runner",
+      "slug": "tenis-urban-runner",
+      "category": "Moda",
+      "price": 999,
+      "stock": 8,
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
+      "description": "Tenis ligeros para correr con suela de alta amortiguación y malla transpirable.",
+      "featured": true,
+      "createdAt": "2026-01-17T10:00:00.000Z"
+    }
+  ],
+  "orders": [],
+  "users": [],
+  "admins": [
+    {
+      "id": "a_mrdzvzqx1rwp3f",
+      "name": "Administrador",
+      "email": "admin@ephyratech.com",
+      "passwordHash": "$2a$10$zk8q8SffNJdVl4NsLa7PxuWqE9uNcfJvNdFZkRix/3PPgJ8YwMHP2"
+    }
+  ],
+  "messages": []
+}

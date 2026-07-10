@@ -1,0 +1,57 @@
+<%- include('partials/top') %>
+
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Inicio</a> / Productos</div>
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Catálogo</span>
+        <h2>Todos los productos</h2>
+      </div>
+    </div>
+
+    <form class="filters-bar" method="GET" action="/productos">
+      <input type="text" name="buscar" placeholder="Buscar productos..." value="<%= buscar %>">
+      <select name="categoria">
+        <option value="">Todas las categorías</option>
+        <% categories.forEach(cat => { %>
+          <option value="<%= cat %>" <%= categoria === cat ? 'selected' : '' %>><%= cat %></option>
+        <% }) %>
+      </select>
+      <select name="orden">
+        <option value="">Ordenar por</option>
+        <option value="nuevo" <%= orden === 'nuevo' ? 'selected' : '' %>>Más nuevo</option>
+        <option value="precio-asc" <%= orden === 'precio-asc' ? 'selected' : '' %>>Precio: menor a mayor</option>
+        <option value="precio-desc" <%= orden === 'precio-desc' ? 'selected' : '' %>>Precio: mayor a menor</option>
+      </select>
+      <button class="btn btn-dark" type="submit">Filtrar</button>
+    </form>
+
+    <% if (products.length === 0) { %>
+      <div class="empty-state">
+        <h3>No encontramos productos con esos filtros</h3>
+        <p>Prueba con otra búsqueda o categoría.</p>
+        <a href="/productos" class="btn btn-outline">Limpiar filtros</a>
+      </div>
+    <% } else { %>
+      <div class="product-grid">
+        <% products.forEach(p => { %>
+          <a href="/productos/<%= p.slug %>" class="product-card">
+            <div class="product-thumb"><img src="<%= p.image %>" alt="<%= p.name %>"></div>
+            <div class="product-body">
+              <span class="product-cat"><%= p.category %></span>
+              <span class="product-name"><%= p.name %></span>
+              <div class="product-foot">
+                <span class="price">$<%= p.price.toLocaleString('es-MX') %></span>
+                <% if (p.stock <= 5 && p.stock > 0) { %><span class="stock-low">¡Últimas <%= p.stock %>!</span><% } %>
+                <% if (p.stock === 0) { %><span class="stock-low">Agotado</span><% } %>
+              </div>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/bottom') %>

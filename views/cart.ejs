@@ -1,0 +1,57 @@
+<%- include('partials/top') %>
+
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Paso 1 de 2</span><h2>Tu carrito</h2></div></div>
+
+    <% if (items.length === 0) { %>
+      <div class="empty-state">
+        <h3>Tu carrito está vacío</h3>
+        <p>Explora el catálogo y encuentra algo que te guste.</p>
+        <a href="/productos" class="btn btn-primary">Ir a productos</a>
+      </div>
+    <% } else { %>
+      <div class="cart-layout">
+        <table class="cart-table">
+          <thead>
+            <tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr>
+          </thead>
+          <tbody>
+            <% items.forEach(item => { %>
+              <tr>
+                <td>
+                  <div class="cart-item-info">
+                    <img src="<%= item.image %>" alt="<%= item.name %>">
+                    <a href="/productos/<%= item.slug %>" style="font-weight:600;"><%= item.name %></a>
+                  </div>
+                </td>
+                <td class="mono">$<%= item.price.toLocaleString('es-MX') %></td>
+                <td>
+                  <form method="POST" action="/carrito/actualizar/<%= item.id %>">
+                    <input type="number" min="0" name="qty" value="<%= item.qty %>" class="qty-input" onchange="this.form.submit()">
+                  </form>
+                </td>
+                <td class="mono">$<%= item.subtotal.toLocaleString('es-MX') %></td>
+                <td>
+                  <form method="POST" action="/carrito/eliminar/<%= item.id %>">
+                    <button type="submit" class="btn btn-outline btn-sm">Quitar</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+
+        <div class="cart-summary">
+          <div class="row"><span>Subtotal</span><span class="mono">$<%= total.toLocaleString('es-MX') %></span></div>
+          <div class="row"><span>Envío</span><span class="mono"><%= total >= 799 ? 'Gratis' : '$99' %></span></div>
+          <div class="row total-row"><span>Total</span><span class="mono">$<%= (total >= 799 ? total : total + 99).toLocaleString('es-MX') %></span></div>
+          <a href="/checkout" class="btn btn-primary btn-block" style="margin-top:16px;">Continuar a pago</a>
+          <a href="/productos" class="btn btn-outline btn-block" style="margin-top:10px;">Seguir comprando</a>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/bottom') %>

@@ -1,0 +1,39 @@
+<%- include('partials/top') %>
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>Pedidos (<%= orders.length %>)</h3>
+    <form method="GET" action="/admin/pedidos">
+      <select name="estado" onchange="this.form.submit()" style="padding:8px 12px; border:1px solid var(--border); border-radius:3px;">
+        <option value="">Todos los estados</option>
+        <option value="Pendiente" <%= estado === 'Pendiente' ? 'selected' : '' %>>Pendiente</option>
+        <option value="Enviado" <%= estado === 'Enviado' ? 'selected' : '' %>>Enviado</option>
+        <option value="Entregado" <%= estado === 'Entregado' ? 'selected' : '' %>>Entregado</option>
+        <option value="Cancelado" <%= estado === 'Cancelado' ? 'selected' : '' %>>Cancelado</option>
+      </select>
+    </form>
+  </div>
+
+  <% if (orders.length === 0) { %>
+    <div class="empty-mini">No hay pedidos con ese filtro.</div>
+  <% } else { %>
+    <table class="admin-table">
+      <thead><tr><th>Folio</th><th>Cliente</th><th>Artículos</th><th>Total</th><th>Estado</th><th>Fecha</th><th></th></tr></thead>
+      <tbody>
+        <% orders.forEach(o => { %>
+          <tr>
+            <td class="mono"><%= o.id %></td>
+            <td><%= o.customer.name %><br><span style="color:var(--muted); font-size:.8rem;"><%= o.customer.email %></span></td>
+            <td><%= o.items.length %></td>
+            <td class="mono">$<%= o.total.toLocaleString('es-MX') %></td>
+            <td><span class="badge badge-<%= o.status.toLowerCase() %>"><%= o.status %></span></td>
+            <td><%= new Date(o.createdAt).toLocaleDateString('es-MX') %></td>
+            <td><a href="/admin/pedidos/<%= o.id %>" class="btn btn-outline btn-sm">Ver</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('partials/bottom') %>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> · Ephyra Tech</title>
+  <meta name="description" content="Ephyra Tech — tienda en línea con envíos a todo el país.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/img/logo-icon.png">
+</head>
+<body>
+
+<div class="topbar">ENVÍOS A TODA LA REPÚBLICA · DEVOLUCIONES SIN COSTO EN 30 DÍAS</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="/" class="brand"><img src="/img/logo-trimmed.png" alt="Ephyra Tech" class="brand-logo"></a>
+    <div class="nav-links">
+      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Inicio</a>
+      <a href="/productos" class="<%= currentPath.startsWith('/productos') ? 'active' : '' %>">Productos</a>
+      <a href="/nosotros" class="<%= currentPath === '/nosotros' ? 'active' : '' %>">Nosotros</a>
+      <a href="/contacto" class="<%= currentPath === '/contacto' ? 'active' : '' %>">Contacto</a>
+    </div>
+    <div class="nav-actions">
+      <% if (customer) { %>
+        <a href="/mi-cuenta" class="icon-link" title="Mi cuenta">👤</a>
+        <a href="/logout" class="icon-link" title="Cerrar sesión">⎋</a>
+      <% } else { %>
+        <a href="/login" class="icon-link" title="Iniciar sesión">👤</a>
+      <% } %>
+      <a href="/carrito" class="icon-link" title="Carrito">
+        🛍
+        <% if (cartCount > 0) { %><span class="cart-badge"><%= cartCount %></span><% } %>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú" style="background:none;border:none;font-size:1.4rem;cursor:pointer;">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<% if (flash) { %>
+  <div class="container" style="padding-top:24px;">
+    <div class="alert alert-<%= flash.type %>"><%= flash.text %></div>
+  </div>
+<% } %>

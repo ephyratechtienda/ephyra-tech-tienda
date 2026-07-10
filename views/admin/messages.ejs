@@ -1,0 +1,21 @@
+<%- include('partials/top') %>
+
+<div class="panel">
+  <div class="panel-head"><h3>Mensajes de contacto (<%= messages.length %>)</h3></div>
+  <% if (messages.length === 0) { %>
+    <div class="empty-mini">No has recibido mensajes todavía.</div>
+  <% } else { %>
+    <% messages.forEach(m => { %>
+      <div style="border-bottom:1px solid var(--border); padding:16px 0;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <strong><%= m.subject %></strong>
+          <span style="color:var(--muted); font-size:.8rem;"><%= new Date(m.createdAt).toLocaleString('es-MX') %></span>
+        </div>
+        <div style="font-size:.85rem; color:var(--muted); margin:4px 0 8px;"><%= m.name %> · <%= m.email %></div>
+        <p style="margin:0;"><%= m.message %></p>
+      </div>
+    <% }) %>
+  <% } %>
+</div>
+
+<%- include('partials/bottom') %>

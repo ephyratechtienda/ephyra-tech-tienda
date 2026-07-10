@@ -1,0 +1,61 @@
+<%- include('partials/top') %>
+
+<a href="/admin/pedidos" style="font-size:.85rem; color:var(--muted);">← Volver a pedidos</a>
+
+<div class="panel" style="margin-top:16px;">
+  <div class="panel-head">
+    <h3>Pedido <span class="mono"><%= order.id %></span></h3>
+    <span class="badge badge-<%= order.status.toLowerCase() %>"><%= order.status %></span>
+  </div>
+
+  <div class="form-row" style="margin-bottom:20px;">
+    <div>
+      <strong>Cliente</strong>
+      <p style="margin:6px 0 0; font-size:.9rem; color:var(--muted);">
+        <%= order.customer.name %><br>
+        <%= order.customer.email %><br>
+        <%= order.customer.phone %>
+      </p>
+    </div>
+    <div>
+      <strong>Envío</strong>
+      <p style="margin:6px 0 0; font-size:.9rem; color:var(--muted);">
+        <%= order.customer.address %><br>
+        <%= order.customer.city %><br>
+        Pago: <%= order.payment %>
+      </p>
+    </div>
+  </div>
+
+  <table class="admin-table">
+    <thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr></thead>
+    <tbody>
+      <% order.items.forEach(item => { %>
+        <tr>
+          <td><%= item.name %></td>
+          <td class="mono"><%= item.qty %></td>
+          <td class="mono">$<%= item.price.toLocaleString('es-MX') %></td>
+          <td class="mono">$<%= item.subtotal.toLocaleString('es-MX') %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <div style="text-align:right; margin-top:14px; font-family:var(--font-mono); font-size:1.2rem; font-weight:600;">
+    Total: $<%= order.total.toLocaleString('es-MX') %>
+  </div>
+</div>
+
+<div class="panel" style="max-width:400px;">
+  <h3 style="margin-bottom:12px;">Actualizar estado</h3>
+  <form method="POST" action="/admin/pedidos/<%= order.id %>/estado" style="display:flex; gap:10px;">
+    <select name="status" style="flex:1; padding:10px; border:1px solid var(--border); border-radius:3px;">
+      <option value="Pendiente" <%= order.status === 'Pendiente' ? 'selected' : '' %>>Pendiente</option>
+      <option value="Enviado" <%= order.status === 'Enviado' ? 'selected' : '' %>>Enviado</option>
+      <option value="Entregado" <%= order.status === 'Entregado' ? 'selected' : '' %>>Entregado</option>
+      <option value="Cancelado" <%= order.status === 'Cancelado' ? 'selected' : '' %>>Cancelado</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+  </form>
+</div>
+
+<%- include('partials/bottom') %>

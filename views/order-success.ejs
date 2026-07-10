@@ -1,0 +1,30 @@
+<%- include('partials/top') %>
+
+<section class="section" style="padding-top:60px;">
+  <div class="container" style="max-width:640px; text-align:center;">
+    <div class="tag-card" style="padding:40px;">
+      <div class="num" style="text-align:center; margin-bottom:10px;">PEDIDO CONFIRMADO</div>
+      <h1 style="font-size:1.8rem;">¡Gracias por tu compra, <%= order.customer.name.split(' ')[0] %>!</h1>
+      <p style="color:var(--muted);">Tu número de pedido es <strong class="mono"><%= order.id %></strong>. Te contactaremos a <%= order.customer.email %> con la información de envío.</p>
+
+      <div style="text-align:left; margin:26px 0;">
+        <% order.items.forEach(item => { %>
+          <div class="cart-summary" style="border:none; border-bottom:1px dashed var(--border); border-radius:0; padding:10px 0;">
+            <div class="row"><span><%= item.qty %>× <%= item.name %></span><span class="mono">$<%= item.subtotal.toLocaleString('es-MX') %></span></div>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="row total-row" style="justify-content:center; gap:14px;">
+        <span>Total</span><span class="mono">$<%= order.total.toLocaleString('es-MX') %></span>
+      </div>
+
+      <div style="margin-top:26px; display:flex; gap:12px; justify-content:center;">
+        <a href="/productos" class="btn btn-outline">Seguir comprando</a>
+        <a href="/" class="btn btn-primary">Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/bottom') %>

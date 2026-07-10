@@ -1,0 +1,102 @@
+<%- include('partials/top') %>
+
+<section class="hero" id="top">
+  <div class="container">
+    <div>
+      <span class="eyebrow">Nueva temporada · Envío gratis desde $799</span>
+      <h1>Cosas buenas, elegidas para tu día a día.</h1>
+      <p class="lead">En Ephyra Tech seleccionamos productos de electrónica, hogar, moda, belleza y deporte que valen la pena — sin relleno, sin letras chiquitas.</p>
+      <div class="hero-actions">
+        <a href="/productos" class="btn btn-primary">Ver catálogo</a>
+        <a href="/nosotros" class="btn btn-outline">Conoce Ephyra Tech</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=900" alt="Productos Ephyra Tech">
+      <div class="hero-stat"><strong>+8,000</strong><span>pedidos entregados a tiempo</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Destacados</span>
+        <h2>Lo que más se lleva la gente</h2>
+      </div>
+      <a href="/productos" class="btn btn-outline btn-sm">Ver todo</a>
+    </div>
+    <div class="product-grid">
+      <% featured.forEach(p => { %>
+        <a href="/productos/<%= p.slug %>" class="product-card">
+          <div class="product-thumb"><img src="<%= p.image %>" alt="<%= p.name %>"></div>
+          <div class="product-body">
+            <span class="product-cat"><%= p.category %></span>
+            <span class="product-name"><%= p.name %></span>
+            <div class="product-foot">
+              <span class="price">$<%= p.price.toLocaleString('es-MX') %></span>
+              <% if (p.stock <= 5) { %><span class="stock-low">¡Últimas!</span><% } %>
+            </div>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--white); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Por qué Ephyra Tech</span>
+        <h2>Misión, visión y valores</h2>
+      </div>
+      <a href="/nosotros" class="btn btn-outline btn-sm">Conoce más</a>
+    </div>
+    <div class="value-grid">
+      <div class="tag-card value-card">
+        <div class="num">MISIÓN</div>
+        <h3>Acercarte lo que necesitas</h3>
+        <p style="color:var(--muted); margin:0;">Ofrecer productos de calidad a precios justos, con una experiencia de compra simple y una entrega confiable en todo el país.</p>
+      </div>
+      <div class="tag-card value-card">
+        <div class="num">VISIÓN</div>
+        <h3>Ser tu tienda de confianza</h3>
+        <p style="color:var(--muted); margin:0;">Convertirnos en la tienda en línea preferida de México, reconocida por su servicio honesto y su compromiso con el cliente.</p>
+      </div>
+      <div class="tag-card value-card">
+        <div class="num">VALORES</div>
+        <h3>Honestidad y cercanía</h3>
+        <p style="color:var(--muted); margin:0;">Transparencia, respeto por tu tiempo, mejora constante y trato humano en cada pedido, cada mensaje y cada devolución.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Recién llegados</span>
+        <h2>Novedades en el catálogo</h2>
+      </div>
+    </div>
+    <div class="product-grid">
+      <% newest.forEach(p => { %>
+        <a href="/productos/<%= p.slug %>" class="product-card">
+          <div class="product-thumb"><img src="<%= p.image %>" alt="<%= p.name %>"></div>
+          <div class="product-body">
+            <span class="product-cat"><%= p.category %></span>
+            <span class="product-name"><%= p.name %></span>
+            <div class="product-foot">
+              <span class="price">$<%= p.price.toLocaleString('es-MX') %></span>
+            </div>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/bottom') %>

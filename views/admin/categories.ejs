@@ -1,0 +1,31 @@
+<%- include('partials/top') %>
+
+<div class="panel" style="max-width:600px;">
+  <div class="panel-head"><h3>Agregar categoría</h3></div>
+  <form method="POST" action="/admin/categorias/nueva" style="display:flex; gap:10px;">
+    <input type="text" name="name" placeholder="Nombre de la categoría" required style="flex:1; padding:10px 12px; border:1px solid var(--border); border-radius:3px;">
+    <button type="submit" class="btn btn-primary">Agregar</button>
+  </form>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h3>Categorías (<%= categories.length %>)</h3></div>
+  <table class="admin-table">
+    <thead><tr><th>Nombre</th><th>Productos</th><th></th></tr></thead>
+    <tbody>
+      <% categories.forEach(cat => { %>
+        <tr>
+          <td><%= cat.name %></td>
+          <td class="mono"><%= cat.count %></td>
+          <td>
+            <form method="POST" action="/admin/categorias/<%= encodeURIComponent(cat.name) %>/eliminar" data-confirm="¿Eliminar esta categoría?">
+              <button type="submit" class="btn btn-danger btn-sm" <%= cat.count > 0 ? 'disabled title="Tiene productos asignados"' : '' %>>Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/bottom') %>

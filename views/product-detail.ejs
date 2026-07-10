@@ -1,0 +1,57 @@
+<%- include('partials/top') %>
+
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Inicio</a> / <a href="/productos">Productos</a> / <%= product.name %></div>
+
+    <div class="pd-layout">
+      <div class="pd-image">
+        <img src="<%= product.image %>" alt="<%= product.name %>">
+      </div>
+      <div>
+        <span class="product-cat"><%= product.category %></span>
+        <h1><%= product.name %></h1>
+        <div class="pd-price">$<%= product.price.toLocaleString('es-MX') %></div>
+        <p style="color:var(--muted);"><%= product.description %></p>
+
+        <div class="pd-meta">
+          <span><%= product.stock > 0 ? product.stock + ' disponibles' : 'Agotado' %></span>
+          <span>Envío en 2-5 días hábiles</span>
+        </div>
+
+        <% if (product.stock > 0) { %>
+          <form class="pd-actions" method="POST" action="/carrito/agregar/<%= product.id %>">
+            <select name="qty" class="qty-select">
+              <% for (let i = 1; i <= Math.min(product.stock, 10); i++) { %>
+                <option value="<%= i %>"><%= i %></option>
+              <% } %>
+            </select>
+            <button type="submit" class="btn btn-primary">Agregar al carrito</button>
+          </form>
+        <% } else { %>
+          <button class="btn btn-outline" disabled>Agotado</button>
+        <% } %>
+      </div>
+    </div>
+
+    <% if (related.length > 0) { %>
+      <div class="section-head" style="margin-top:60px;">
+        <div><h2>También te puede interesar</h2></div>
+      </div>
+      <div class="product-grid">
+        <% related.forEach(p => { %>
+          <a href="/productos/<%= p.slug %>" class="product-card">
+            <div class="product-thumb"><img src="<%= p.image %>" alt="<%= p.name %>"></div>
+            <div class="product-body">
+              <span class="product-cat"><%= p.category %></span>
+              <span class="product-name"><%= p.name %></span>
+              <div class="product-foot"><span class="price">$<%= p.price.toLocaleString('es-MX') %></span></div>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/bottom') %>
